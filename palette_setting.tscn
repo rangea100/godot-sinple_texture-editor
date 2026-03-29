@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://cvf6kc7b4y0p4"]
+
+[ext_resource type="Script" uid="uid://cakxelbk0py6l" path="res://addons/simple_texture_editor/palette_setting.gd" id="1_6a5go"]
+[ext_resource type="PackedScene" uid="uid://bxix04kca1jqq" path="res://addons/simple_texture_editor/palette_button.tscn" id="2_w07qd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjuu1"]
+bg_color = Color(0.3372549, 0.61960787, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2lks"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_1jgch"]
+Button/styles/pressed = SubResource("StyleBoxFlat_tjuu1")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_g2lks")
+
+[node name="PaletteSetting" type="AcceptDialog" unique_id=287060355]
+oversampling_override = 1.0
+title = "パレット編集"
+position = Vector2i(0, 36)
+size = Vector2i(509, 300)
+visible = true
+theme = SubResource("Theme_1jgch")
+ok_button_text = "Close"
+script = ExtResource("1_6a5go")
+palette_button_scene = ExtResource("2_w07qd")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=840780952]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 501.0
+offset_bottom = 251.0
+
+[node name="PanelContainer" type="PanelContainer" parent="HSplitContainer" unique_id=19847885]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TabContainer" type="TabContainer" parent="HSplitContainer/PanelContainer" unique_id=1619288228]
+layout_mode = 2
+current_tab = 0
+
+[node name="カラーパレット" type="VBoxContainer" parent="HSplitContainer/PanelContainer/TabContainer" unique_id=370430163]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット" unique_id=832128374]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorButtonSelects" type="GridContainer" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット/ScrollContainer" unique_id=1609407435]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 8
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット/ScrollContainer/ColorButtonSelects" unique_id=443203324]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット" unique_id=1224325815]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット" unique_id=1499580883]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット/HBoxContainer" unique_id=1326366728]
+layout_mode = 2
+text = "個数："
+
+[node name="Count" type="SpinBox" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット/HBoxContainer" unique_id=1823992441]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 4.0
+max_value = 256.0
+value = 16.0
+
+[node name="LoadButton" type="Button" parent="HSplitContainer/PanelContainer/TabContainer/カラーパレット/HBoxContainer" unique_id=1041307409]
+layout_mode = 2
+text = "pngファイル読み込み"
+
+[node name="設定" type="MarginContainer" parent="HSplitContainer/PanelContainer/TabContainer" unique_id=686916530]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/PanelContainer/TabContainer/設定" unique_id=1939922620]
+layout_mode = 2
+
+[node name="RenameButton" type="Button" parent="HSplitContainer/PanelContainer/TabContainer/設定/VBoxContainer" unique_id=920722565]
+layout_mode = 2
+text = "名前変更"
+
+[node name="DeleteButton" type="Button" parent="HSplitContainer/PanelContainer/TabContainer/設定/VBoxContainer" unique_id=1136496109]
+layout_mode = 2
+text = "パレットの削除"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer" unique_id=223981869]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/VBoxContainer" unique_id=491898496]
+layout_mode = 2
+
+[node name="NewName" type="LineEdit" parent="HSplitContainer/VBoxContainer/HBoxContainer" unique_id=1787188962]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "新規パレット名"
+
+[node name="AddButton" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer" unique_id=1725935709]
+unique_name_in_owner = true
+layout_mode = 2
+text = "追加"
+
+[node name="PanelContainer" type="PanelContainer" parent="HSplitContainer/VBoxContainer" unique_id=228444631]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HSplitContainer/VBoxContainer/PanelContainer" unique_id=1348250295]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/VBoxContainer/PanelContainer/ScrollContainer" unique_id=995557950]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="SelectPalettes" type="VBoxContainer" parent="HSplitContainer/VBoxContainer/PanelContainer/ScrollContainer/MarginContainer" unique_id=443920377]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DeleteDialog" type="ConfirmationDialog" parent="." unique_id=1387490588]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "パレットの削除1/2"
+position = Vector2i(0, 36)
+dialog_text = "を削除しますか？"
+
+[node name="DeleteDialog2" type="ConfirmationDialog" parent="." unique_id=93729968]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "パレットの削除2/2"
+position = Vector2i(0, 36)
+size = Vector2i(200, 106)
+ok_button_text = "削除する"
+dialog_text = "え、本当にいいの?"
+cancel_button_text = "考え直す"
+
+[node name="PngFileSelect" type="FileDialog" parent="." unique_id=1481417935]
+unique_name_in_owner = true
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png")
+
+[node name="RenamedDialog" type="ConfirmationDialog" parent="." unique_id=295273265]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "名前変更"
+position = Vector2i(0, 36)
+ok_button_text = "変更"
+cancel_button_text = "キャンセル"
+
+[node name="RenamedEdit" type="LineEdit" parent="RenamedDialog" unique_id=1950410571]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 51.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="value_changed" from="HSplitContainer/PanelContainer/TabContainer/カラーパレット/HBoxContainer/Count" to="." method="_on_count_value_changed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer/TabContainer/カラーパレット/HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer/TabContainer/設定/VBoxContainer/RenameButton" to="." method="_on_rename_button_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer/TabContainer/設定/VBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="pressed" from="HSplitContainer/VBoxContainer/HBoxContainer/AddButton" to="." method="_on_add_button_pressed"]
+[connection signal="confirmed" from="DeleteDialog" to="." method="_on_delete_dialog_confirmed"]
+[connection signal="confirmed" from="DeleteDialog2" to="." method="_on_delete_dialog_2_confirmed"]
+[connection signal="file_selected" from="PngFileSelect" to="." method="_on_palette_png_selected"]
+[connection signal="confirmed" from="RenamedDialog" to="." method="_on_renamed_dialog_confirmed"]

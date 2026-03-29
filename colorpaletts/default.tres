@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RangeaColorPalette" format=3 uid="uid://ba0dayng1h6fe"]
+
+[ext_resource type="Script" uid="uid://breujaghhh8iw" path="res://addons/pixel_editor/color_palette_resource.gd" id="1_ji50d"]
+
+[resource]
+script = ExtResource("1_ji50d")
+name = "デフォルト"
+colors = Array[Color]([Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0.13333334, 0.1254902, 0.20392157, 1), Color(0.27058825, 0.15686275, 0.23529412, 1), Color(0.41960785, 0.14901961, 0.2627451, 1), Color(0.7647059, 0.29411766, 0.29411766, 1), Color(0.8509804, 0.34117648, 0.3882353, 1), Color(0.9843137, 0.62352943, 0.2784314, 1), Color(1, 0.84313726, 0, 1), Color(0.6, 0.8980392, 0.3137255, 1), Color(0.21176471, 0.75686276, 0.36078432, 1), Color(0.043137256, 0.5568628, 0.36862746, 1), Color(0.101960786, 0.32156864, 0.4627451, 1), Color(0.23137255, 0.6039216, 0.88235295, 1), Color(0.63529414, 0.83137256, 0.9607843, 1), Color(0.43529412, 0.30588236, 0.4862745, 1)])
+metadata/_custom_type_script = "uid://breujaghhh8iw"

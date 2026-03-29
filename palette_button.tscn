@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bxix04kca1jqq"]
+
+[ext_resource type="Script" uid="uid://ca04lulnixa2t" path="res://addons/simple_texture_editor/palette_button.gd" id="1_6ki6b"]
+
+[node name="PaletteButton" type="Button" unique_id=874330965]
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+script = ExtResource("1_6ki6b")
